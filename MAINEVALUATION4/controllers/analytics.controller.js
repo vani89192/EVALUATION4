@@ -1,0 +1,20 @@
+import {supabase} from "../config/supabase.js";
+
+export const grtAnalytics = async(requestAnimationFrame,res)=>{
+    const {count:customers}=await
+    supabase.from("users").select("*",{count:"exact",head:true}).eq("role","customer");
+
+    const {count:owners}=await
+    supabase.from("users").select("*",{count:"exact",head:true}).eq("role","owner");
+
+    const {count:drivers}=await
+    supabase.from("users").select("*",{count:"exact",head:true}).eq("role","driver");
+
+    const {count:vehicles}=await
+    supabase.from("users").select("*",{count:"exact",head:true});
+
+    const {count:trips}=await
+    supabase.from("users").select("*",{count:"exact",head:true});
+
+    res.json({customers,owners,drivers,vehicles,trips});
+};
